@@ -1,0 +1,14 @@
+target/
+*.jar
+*.db
+*.db-wal
+*.db-shm
+*.bak
+.idea/
+*.iml
+.vscode/
+.DS_Store
+plugins/
+world*/
+*.log
+.env

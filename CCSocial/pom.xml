@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>cc.social</groupId>
+  <artifactId>ccsocial-parent</artifactId>
+  <version>1.0.0-rc.1</version>
+  <packaging>pom</packaging>
+  <name>CCSocial parent</name>
+  <description>Clark County SMP | New Horizons - social infrastructure (friends, parties, profiles, privacy)</description>
+  <modules>
+    <module>ccsocial-api</module>
+    <module>ccsocial-plugin</module>
+  </modules>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Java 17 bytecode runs on the live Java 21 runtime and on 17. -->
+    <maven.compiler.release>17</maven.compiler.release>
+    <!-- fixed timestamp: the same sources always produce the same jar bytes -->
+    <project.build.outputTimestamp>2026-12-07T00:00:00Z</project.build.outputTimestamp>
+  </properties>
+  <repositories>
+    <repository><id>papermc</id><url>https://repo.papermc.io/repository/maven-public/</url></repository>
+  </repositories>
+  <dependencyManagement>
+    <dependencies>
+      <dependency><groupId>com.destroystokyo.paper</groupId><artifactId>paper-api</artifactId><version>1.16.5-R0.1-SNAPSHOT</version><scope>provided</scope></dependency>
+    </dependencies>
+  </dependencyManagement>
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.12.1</version></plugin>
+        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version><configuration><argLine>-Xmx768m</argLine></configuration></plugin>
+        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.3.0</version></plugin>
+        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version></plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
