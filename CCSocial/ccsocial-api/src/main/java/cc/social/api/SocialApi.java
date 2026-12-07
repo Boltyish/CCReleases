@@ -11,8 +11,7 @@ import org.bukkit.plugin.Plugin;
  *
  * <p><b>Rules.</b> Accounts are canonical UUIDs, never names. Every method that takes a UUID treats an unknown or offline
  * account as "no data" rather than guessing. All results are immutable. Methods are safe to call on the main thread: the
- * immediate ones read memory only; the {@link CompletableFuture} ones complete on an internal thread, so hop back to the
- * main thread before touching Bukkit. Nothing here ever returns a name-to-UUID guess, an IP address, a location, a vanish
+ * immediate ones read memory only; the {@link CompletableFuture} ones complete later, also on the main thread. Nothing here ever returns a name-to-UUID guess, an IP address, a location, a vanish
  * state or another account's private settings.
  *
  * <p><b>Trust.</b> Bukkit has no plugin sandbox: every enabled plugin on the server can call this API, so it exposes only
