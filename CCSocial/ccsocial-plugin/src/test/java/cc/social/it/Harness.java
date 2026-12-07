@@ -72,7 +72,8 @@ final class Harness implements AutoCloseable {
         profiles = new ProfileRegistry(log);
         svc = new SocialService(() -> settings, storage, identity, vanish, chatGuard, Sched.DIRECT, () -> now, events::add, Bukkit::getPlayer, log);
         gui = new Gui(svc, () -> settings, new Titles(n -> null), new Reports(() -> settings, n -> null, n -> null), profiles);
-        server.getPluginManager().registerEvents(new MenuListener(), owner);
+        long[] clickClock = {0};
+        server.getPluginManager().registerEvents(new MenuListener(() -> clickClock[0] += 1000), owner);
         AdminCommand admin = new AdminCommand(new AdminCommand.Context("test", svc, new Titles(n -> null), essentials, new UpdatesBridge(owner), profiles, List::of));
         commands = new SocialCommands(svc, gui, admin);
     }

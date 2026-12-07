@@ -47,12 +47,12 @@ final class SettingsGui {
             m.border();
             Privacy pr = g.svc.stateOf(me).map(AccountState::privacy).orElse(g.s().defaults);
             // Friend requests are "everyone" or "nobody": a "friends only" request audience would be meaningless.
-            audienceItem(m, me, 10, Material.WRITABLE_BOOK, "&bFriend Requests", "Who can send you friend requests.", PrivacySetting.FRIEND_REQUESTS, pr.friendRequests(), false);
+            audienceItem(m, me, 10, Material.BOOK, "&bFriend Requests", "Who can send you friend requests.", PrivacySetting.FRIEND_REQUESTS, pr.friendRequests(), false);
             audienceItem(m, me, 11, Material.CAKE, "&dParty Invitations", "Who can invite you to a party.", PrivacySetting.PARTY_INVITES, pr.partyInvites(), true);
             audienceItem(m, me, 12, Material.LIME_DYE, "&aOnline Status", "Who can see that you are online.", PrivacySetting.ONLINE_STATUS, pr.onlineStatus(), true);
             audienceItem(m, me, 13, Material.BOOK, "&6Public Statistics", "Who can see your gamemode statistics.", PrivacySetting.PUBLIC_STATS, pr.publicStats(), true);
             toggleItem(m, me, 28, Material.BELL, "&eFriend Joins", "Notice when a friend comes online.", PrivacySetting.NOTIFY_FRIEND_JOIN, pr.notifyFriendJoin());
-            toggleItem(m, me, 29, Material.WRITABLE_BOOK, "&eRequest Notices", "Notice when you get a friend request.", PrivacySetting.NOTIFY_REQUESTS, pr.notifyRequests());
+            toggleItem(m, me, 29, Material.BOOK, "&eRequest Notices", "Notice when you get a friend request.", PrivacySetting.NOTIFY_REQUESTS, pr.notifyRequests());
             toggleItem(m, me, 30, Material.CAKE, "&eParty Invite Notices", "Notice when you get a party invitation.", PrivacySetting.NOTIFY_PARTY_INVITES, pr.notifyPartyInvites());
             m.set(25, Ui.item(Material.BARRIER, "&4Blocked Players", "&7See and manage who you blocked.", "", "&eClick &7to open."), (pl, c) -> {
                 g.sound(pl, Ui.Sfx.CLICK);

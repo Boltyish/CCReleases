@@ -75,7 +75,7 @@ final class FriendGui {
                 m.render();
             });
             int in = st == null ? 0 : st.incoming().size();
-            m.set(52, Ui.item(Material.WRITABLE_BOOK, 1, in > 0, in > 0 ? "&eRequests &7(" + in + ")" : "&bRequests",
+            m.set(52, Ui.item(Material.BOOK, 1, in > 0, in > 0 ? "&eRequests &7(" + in + ")" : "&bRequests",
                     List.of("&7Incoming and outgoing", "&7friend requests.")), (pl, c) -> {
                 g.sound(pl, Ui.Sfx.CLICK);
                 openRequests(pl, true);
@@ -201,13 +201,13 @@ final class FriendGui {
             g.backButton(m, 45, "your friends", () -> openList(p));
             int inN = st == null ? 0 : st.incoming().size();
             int outN = st == null ? 0 : st.outgoing().size();
-            m.set(46, Ui.item(Material.WRITABLE_BOOK, 1, in[0], "&eIncoming &7(" + inN + ")", List.of("&7People who want to be your friend.")), (pl, c) -> {
+            m.set(46, Ui.item(Material.BOOK, 1, in[0], "&eIncoming &7(" + inN + ")", List.of("&7People who want to be your friend.")), (pl, c) -> {
                 g.sound(pl, Ui.Sfx.CLICK);
                 in[0] = true;
                 page[0] = 0;
                 m.render();
             });
-            m.set(47, Ui.item(Material.MAP, 1, !in[0], "&bOutgoing &7(" + outN + ")", List.of("&7Requests you have sent.")), (pl, c) -> {
+            m.set(47, Ui.item(Material.PAPER, 1, !in[0], "&bOutgoing &7(" + outN + ")", List.of("&7Requests you have sent.")), (pl, c) -> {
                 g.sound(pl, Ui.Sfx.CLICK);
                 in[0] = false;
                 page[0] = 0;

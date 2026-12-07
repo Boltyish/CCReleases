@@ -298,7 +298,7 @@ public final class Gui {
             sound(pl, Ui.Sfx.CLICK);
             openFriends(pl);
         });
-        m.set(12, Ui.item(Material.WRITABLE_BOOK, 1, incoming > 0, incoming > 0 ? "&eFriend Requests &7(" + incoming + ")" : "&bFriend Requests", reqLore), (pl, c) -> {
+        m.set(12, Ui.item(Material.BOOK, 1, incoming > 0, incoming > 0 ? "&eFriend Requests &7(" + incoming + ")" : "&bFriend Requests", reqLore), (pl, c) -> {
             sound(pl, Ui.Sfx.CLICK);
             openRequests(pl);
         });

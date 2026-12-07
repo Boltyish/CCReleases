@@ -130,7 +130,7 @@ final class ProfileGui {
                 g.apply(pl, g.svc.acceptFriend(me, subject));
             });
         } else if (st.hasOutgoingTo(subject)) {
-            m.set(10, Ui.item(Material.MAP, "&eCancel Request", "&7Withdraw your friend request."), (pl, c) -> {
+            m.set(10, Ui.item(Material.PAPER, "&eCancel Request", "&7Withdraw your friend request."), (pl, c) -> {
                 g.sound(pl, Ui.Sfx.CLICK);
                 g.apply(pl, g.svc.cancelFriend(me, subject));
             });
@@ -174,7 +174,7 @@ final class ProfileGui {
             int[] slots = {10, 11, 12, 13, 14, 15, 16};
             for (int i = 0; i < reasons.size() && i < slots.length; i++) {
                 String reason = reasons.get(i);
-                m.set(slots[i], Ui.item(Material.WRITABLE_BOOK, "&e" + reason, "&7Click to send this report."), (pl, c) -> {
+                m.set(slots[i], Ui.item(Material.BOOK, "&e" + reason, "&7Click to send this report."), (pl, c) -> {
                     g.sound(pl, Ui.Sfx.CLICK);
                     g.confirm(pl, "&6Send report?", Material.PAPER, "&6Report &f" + name, List.of("&7Reason: &f" + reason), () -> {
                         boolean ok = g.reports.submit(pl, name, reason);

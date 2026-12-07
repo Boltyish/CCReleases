@@ -8,7 +8,7 @@ public enum PrivacySetting {
     PARTY_INVITES,
     /** Who may see that this account is online: EVERYONE, FRIENDS or NOBODY (hidden). Default EVERYONE. */
     ONLINE_STATUS,
-    /** Boolean ("true"/"false"): tell friends when this account's friends come online. Default true. */
+    /** Boolean ("true"/"false"): receive a notice when a friend comes online. Default true. */
     NOTIFY_FRIEND_JOIN,
     /** Boolean: notify about incoming friend requests. Default true. */
     NOTIFY_REQUESTS,

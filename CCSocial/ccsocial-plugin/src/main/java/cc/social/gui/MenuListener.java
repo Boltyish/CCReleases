@@ -29,6 +29,16 @@ import org.bukkit.inventory.PlayerInventory;
 public final class MenuListener implements Listener {
     private static final long DEBOUNCE_MS = 150;
     private final Map<UUID, Long> last = new ConcurrentHashMap<>();
+    private final java.util.function.LongSupplier clock;
+
+    public MenuListener() {
+        this(System::currentTimeMillis);
+    }
+
+    /** The clock only drives the double-click debounce; tests inject their own. */
+    public MenuListener(java.util.function.LongSupplier clock) {
+        this.clock = clock;
+    }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onClickEarly(InventoryClickEvent e) {
@@ -52,7 +62,7 @@ public final class MenuListener implements Listener {
             p.closeInventory();
             return;
         }
-        long now = System.currentTimeMillis();
+        long now = clock.getAsLong();
         Long prev = last.put(p.getUniqueId(), now);
         if (prev != null && now - prev < DEBOUNCE_MS) {
             return;

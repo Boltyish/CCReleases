@@ -49,7 +49,7 @@ final class PartyGui {
                     g.sound(pl, Ui.Sfx.CLICK);
                     say(pl, g.svc.parties().create(me), null);
                 });
-                m.set(24, Ui.item(Material.WRITABLE_BOOK, 1, invites > 0, invites > 0 ? "&eInvitations &7(" + invites + ")" : "&bInvitations",
+                m.set(24, Ui.item(Material.BOOK, 1, invites > 0, invites > 0 ? "&eInvitations &7(" + invites + ")" : "&bInvitations",
                         List.of("&7Party invitations you have received.")), (pl, c) -> {
                     g.sound(pl, Ui.Sfx.CLICK);
                     openInvites(pl);
