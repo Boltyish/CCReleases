@@ -1,0 +1,3 @@
+CCChristmas 1.1.2 - RELEASE CANDIDATE (prerelease). Frost Guardian combat rework.
+Not deployed. Not played on a live server, with real Java/Eaglercraft clients or with GrimAC yet.
+Source: github.com/Boltyish/Frostfall branch claude/admiring-carson-gu53ue (see docs/OPERATIONS.md for install, upgrade and rollback).
