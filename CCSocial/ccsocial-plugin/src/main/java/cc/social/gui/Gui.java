@@ -108,7 +108,10 @@ public final class Gui {
     /** Re-renders the account's open CCSocial menu, if any. Safe to call often: it only touches a menu that is currently open. */
     public void refresh(UUID account) {
         Player p = Bukkit.getPlayer(account);
-        if (p != null && p.getOpenInventory().getTopInventory().getHolder() instanceof Menu m && m.account().equals(account)) {
+        if (p == null || p.getOpenInventory() == null || p.getOpenInventory().getTopInventory() == null) {
+            return;
+        }
+        if (p.getOpenInventory().getTopInventory().getHolder() instanceof Menu m && m.account().equals(account)) {
             m.render();
         }
     }

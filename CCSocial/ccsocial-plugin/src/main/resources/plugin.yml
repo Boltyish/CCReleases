@@ -1,0 +1,55 @@
+name: CCSocial
+version: '${project.version}'
+main: cc.social.SocialPlugin
+api-version: '1.16'
+author: Clark County SMP
+description: Friends, parties, profiles and privacy for Clark County SMP.
+softdepend: [plsjstlogin, PlsJustLogin, OpeNLogin, CCTitles, CCUpdates, CCSMPControl, Essentials, EssentialsX, LuckPerms]
+commands:
+  social:
+    description: Open the social menu
+    usage: /social [friends|party|settings|profile|find|block|unblock|help]
+    aliases: [soc]
+  friend:
+    description: Manage friends and requests
+    usage: /friend <add|accept|deny|cancel|remove|favorite|list> [name]
+  friends:
+    description: Open your friends list
+    usage: /friends
+  party:
+    description: Create and manage a party
+    usage: /party <create|invite|accept|decline|leave|kick|promote|disband|list>
+  pc:
+    description: Send a party chat message
+    usage: /pc <message>
+  profile:
+    description: View a player profile
+    usage: /profile [name]
+permissions:
+  ccsocial.use:
+    description: Use CCSocial (menus, friends, parties, profiles, blocking)
+    default: true
+    children:
+      ccsocial.friends: true
+      ccsocial.party: true
+      ccsocial.party.chat: true
+      ccsocial.profile: true
+      ccsocial.block: true
+  ccsocial.friends:
+    description: Friend commands and menus
+    default: false
+  ccsocial.party:
+    description: Party commands and menus
+    default: false
+  ccsocial.party.chat:
+    description: Send party chat messages (/pc)
+    default: false
+  ccsocial.profile:
+    description: View profiles and search players
+    default: false
+  ccsocial.block:
+    description: Block and unblock players
+    default: false
+  ccsocial.admin:
+    description: Diagnostics and reload (/social admin). Also requires being listed in admin.owner-uuids and logged in. Never grant to non-staff.
+    default: false

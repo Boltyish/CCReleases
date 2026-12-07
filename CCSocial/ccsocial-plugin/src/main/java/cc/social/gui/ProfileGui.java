@@ -42,7 +42,7 @@ final class ProfileGui {
             data.statsVisible = visible;
             data.sections = visible ? g.profiles.sections(me, subject) : List.of();
             data.loaded = true;
-            if (p.getOpenInventory().getTopInventory().getHolder() == menu) {
+            if (p.getOpenInventory() != null && p.getOpenInventory().getTopInventory() != null && p.getOpenInventory().getTopInventory().getHolder() == menu) {
                 menu.render();
             }
         });

@@ -114,7 +114,9 @@ public final class MenuListener implements Listener {
     }
 
     public static void closeIfOurs(Player p) {
-        if (p.getOpenInventory().getTopInventory().getHolder() instanceof Menu) {
+        var view = p.getOpenInventory();
+        var top = view == null ? null : view.getTopInventory();
+        if (top != null && top.getHolder() instanceof Menu) {
             p.closeInventory();
         }
     }

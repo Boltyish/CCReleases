@@ -1,0 +1,89 @@
+# CCSocial 1.0.0 configuration.
+# Reload with /social admin reload. Changes to identity.*, storage.* and integrations.* need a restart to take full effect.
+# Invalid values are replaced by safe defaults and listed in /social admin status.
+
+# Chat prefix for CCSocial messages ('&' colour codes).
+prefix: "&b&lSocial &8> &7"
+
+friends:
+  max-friends: 100              # per player (1-500)
+  max-outgoing-requests: 20     # pending requests one player may have sent
+  max-incoming-requests: 50     # pending requests one player may hold
+  max-favorites: 28
+  max-blocked: 200
+  request-expiry-days: 7
+  requests-per-minute: 6        # spam limit per sender
+  re-request-cooldown-minutes: 10   # wait after a declined/cancelled request before asking the same player again
+
+party:
+  max-members: 8                # 2-14
+  invite-expiry-seconds: 60
+  disconnect-grace-seconds: 120 # a disconnected member keeps their place this long; a disconnected leader hands over after it
+  members-can-invite: false     # false = only the leader invites
+  invites-per-minute: 10
+  chat:
+    enabled: true               # also needs a verified moderation source, see required-moderation-sources
+    max-length: 200
+    min-interval-ms: 800
+    log-to-console: false       # party chat is NEVER stored; true only echoes it to the console log
+    # Party chat only works while every source listed here is verified able to tell CCSocial who is muted.
+    # essentials = EssentialsX mute check; ccsmpcontrol = a ChatRestrictionProvider registered by CCSMPControl.
+    # With none of them available party chat stays OFF (it never bypasses a mute).
+    required-moderation-sources: [essentials, ccsmpcontrol]
+
+notifications:
+  clickable: true               # clickable buttons; every notice also shows the plain command
+  max-per-minute: 8             # per recipient
+  dedupe-seconds: 30            # identical notices inside this window are dropped
+
+# Starting privacy for accounts that never changed their settings. Values: EVERYONE, FRIENDS, NOBODY.
+defaults:
+  friend-requests: EVERYONE     # FRIENDS is not meaningful here and acts as NOBODY
+  party-invites: FRIENDS
+  online-status: EVERYONE
+  public-stats: EVERYONE
+  notify-friend-join: true
+  notify-requests: true
+  notify-party-invites: true
+
+identity:
+  # A social action needs a verified account: logged in AND the canonical UUID for the username. Never based on IP.
+  require-offline-uuid-match: true
+  auth:
+    provider: OPENLOGIN         # OPENLOGIN = use the login plugin below; NONE = lock all persistent social features
+    plugin-name: plsjstlogin
+  login-window-seconds: 300     # after this long an unverified player is only re-checked every few seconds
+
+gui:
+  player-heads: true            # false = plain icons only
+  sounds: true
+  search-min-chars: 2
+
+integrations:                   # optional plugins; absent ones are simply skipped
+  cctitles:
+    enabled: true
+  essentials:
+    enabled: true
+  ccsmpcontrol:
+    enabled: true
+  ccupdates:
+    enabled: true
+
+reports:
+  enabled: true                 # profile "Report" button; hands the report to CCSMPControl's report command
+  command: report
+  reasons:                      # up to 7, plain text
+    - Harassment in invites or requests
+    - Spam
+    - Inappropriate name
+    - Other
+
+storage:
+  backups-keep: 5
+  backup-interval-hours: 24
+  name-cache-size: 2048
+
+admin:
+  # /social admin needs the console, or a player listed here who also has ccsocial.admin and is logged in.
+  # Empty = console only.
+  owner-uuids: []

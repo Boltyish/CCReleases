@@ -111,6 +111,8 @@ public final class Notifier {
                     t.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.translateAlternateColorCodes('&', "&7" + btn.hover() + "\n&8" + btn.command()))));
                     b.append(new BaseComponent[] {t}, ComponentBuilder.FormatRetention.NONE);
                 }
+                // Typed fallback in the same line, for clients that do not render click events (some Eaglercraft builds).
+                b.append(TextComponent.fromLegacyText(ChatColor.translateAlternateColorCodes('&', "&8(" + n.buttons().get(0).command() + ")")), ComponentBuilder.FormatRetention.NONE);
                 p.spigot().sendMessage(b.create());
                 return;
             } catch (RuntimeException | LinkageError e) {
