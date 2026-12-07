@@ -78,8 +78,14 @@ final class Harness implements AutoCloseable {
         commands = new SocialCommands(svc, gui, admin);
     }
 
+    static Settings chatOn() {
+        var cfg = new org.bukkit.configuration.file.YamlConfiguration();
+        cfg.set("party.chat.enabled", true); // shipped default is false; chat tests opt in
+        return Settings.from(cfg);
+    }
+
     Harness(Path dir) {
-        this(dir, Settings.defaults());
+        this(dir, chatOn());
     }
 
     /** A player with the canonical offline UUID, registered online (not yet logged in). */

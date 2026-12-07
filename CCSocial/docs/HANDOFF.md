@@ -11,7 +11,7 @@ See AGENTS.md (code map and rules) and docs/ARCHITECTURE.md. Entry points: `cc.s
 * **Verified-or-nothing.** Every path funnels through `Identity.verified(Player)`; there is no admin or console bypass of the "social state belongs to a verified UUID" rule except `/social admin`, which reads aggregates only.
 * **Blocking is silent.** `Status.UNAVAILABLE` and `Eligibility.UNAVAILABLE` deliberately merge "blocked", "privacy", "unknown" and "hidden". Do not add more specific wording.
 * **Friend-request privacy has no "friends only"** (it would be unanswerable); the setting accepts EVERYONE/NOBODY only, and stored FRIENDS values are treated as NOBODY.
-* **Party chat is off unless moderation is verifiable.** This is intentional; the cost is that it stays off until CCSMPControl registers a provider (docs/INTEGRATION_REQUESTS.md #1).
+* **Party chat ships disabled** (`party.chat.enabled: false`) and, once enabled, stays off unless moderation is verifiable. This is intentional; the cost is that it stays off until CCSMPControl registers a provider (docs/INTEGRATION_REQUESTS.md #1).
 * **Typed-command fallback** is appended to clickable notices so Eaglercraft/older clients are never stuck.
 * **No public rank** because CCTitles has no API for it (request #2); CCSocial will not infer ranks from permissions/groups.
 * **Reports** reuse CCSMPControl's `/report` as the player; no report data is stored by CCSocial.

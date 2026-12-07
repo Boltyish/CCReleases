@@ -49,7 +49,7 @@ Every command works from the menus too; menus never need typing except searching
 ## Important behaviours to know
 
 * **Verified accounts only.** A player is "verified" when the login plugin says they are logged in **and** their UUID equals the offline UUID for their name. Usernames, IP addresses and chat are never used to identify anyone.
-* **Party chat respects mutes or stays off.** CCSocial refuses to relay party chat unless it can verify who is muted: through EssentialsX's API and, for CCSMPControl, through a `ChatRestrictionProvider` that CCSMPControl must register (see [docs/INTEGRATION_REQUESTS.md](docs/INTEGRATION_REQUESTS.md)). Until then `/pc` explains that it is unavailable. Nothing is ever stored.
+* **Party chat respects mutes or stays off.** CCSocial refuses to relay party chat unless it can verify who is muted: through EssentialsX's API and, for CCSMPControl, through a `ChatRestrictionProvider` that CCSMPControl must register (see [docs/INTEGRATION_REQUESTS.md](docs/INTEGRATION_REQUESTS.md)). It ships **disabled** (`party.chat.enabled: false`); `/pc` explains that it is unavailable. Enable it only after CCSMPControl registers its provider. Nothing is ever stored.
 * **Parties disappear on restart** by design (session-only).
 * **Blocked, hidden and private all look the same** ("unavailable"). Vanished players are treated exactly like offline players.
 * **Optional plugins** (CCTitles, EssentialsX, CCSMPControl, CCUpdates, LuckPerms) are discovered at run time; absent ones are skipped.
@@ -58,7 +58,7 @@ Every command works from the menus too; menus never need typing except searching
 
 ```bash
 cd CCSocial
-mvn -B -ntp verify        # compiles both modules, runs 159 automated tests
+mvn -B -ntp verify        # compiles both modules, runs 160 automated tests
 ```
 
 Outputs: `ccsocial-plugin/target/CCSocial-<version>.jar` (the plugin, API classes bundled) and `ccsocial-api/target/CCSocial-API-<version>.jar` (compile-time API for other plugins). Builds are reproducible (`project.build.outputTimestamp`).

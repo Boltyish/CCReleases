@@ -68,7 +68,7 @@ public final class Settings {
         graceMillis = num(c, "party.disconnect-grace-seconds", 120, 10, 1800, w) * 1000L;
         membersCanInvite = bool(c, "party.members-can-invite", false);
         invitesPerMinute = num(c, "party.invites-per-minute", 10, 1, 60, w);
-        chatEnabled = bool(c, "party.chat.enabled", true);
+        chatEnabled = bool(c, "party.chat.enabled", false);
         chatMaxLength = num(c, "party.chat.max-length", 200, 20, 256, w);
         chatMinIntervalMillis = num(c, "party.chat.min-interval-ms", 800, 0, 10_000, w);
         chatLogToConsole = bool(c, "party.chat.log-to-console", false);

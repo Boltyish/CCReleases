@@ -170,6 +170,7 @@ class CoreTest {
         assertEquals(Audience.FRIENDS, s.defaults.partyInvites());
         assertEquals(Audience.EVERYONE, s.defaults.friendRequests());
         assertTrue(s.requireOfflineUuid);
+        assertFalse(s.chatEnabled, "party chat ships disabled until CCSMPControl provides its mute integration");
         assertTrue(s.adminOwners.isEmpty());
         assertTrue(s.warnings.isEmpty());
     }

@@ -189,20 +189,26 @@ class PlatformTest {
 
     // ------------------------------------------------------------------------------------------------ chat moderation gate
 
+    static Settings chatOn() {
+        var cfg = new org.bukkit.configuration.file.YamlConfiguration();
+        cfg.set("party.chat.enabled", true);
+        return Settings.from(cfg);
+    }
+
     ChatGuard guard(Settings s, Essentials e, java.util.function.Function<String, PluginRef> plugins) {
         return new ChatGuard(() -> s, plugins, e, LOG);
     }
 
     @Test
     void withNoModerationPluginsInstalledPartyChatIsReady() {
-        ChatGuard g = guard(Settings.defaults(), new Essentials(n -> null), n -> null);
+        ChatGuard g = guard(chatOn(), new Essentials(n -> null), n -> null);
         assertTrue(g.readiness().ready());
     }
 
     @Test
     void ccsmpcontrolInstalledWithoutAProviderKeepsPartyChatOff() {
         Plugin smp = MockBukkit.createMockPlugin("CCSMPControl");
-        ChatGuard g = guard(Settings.defaults(), new Essentials(n -> null), n -> n.equalsIgnoreCase("ccsmpcontrol") ? new PluginRef("CCSMPControl", smp, true) : null);
+        ChatGuard g = guard(chatOn(), new Essentials(n -> null), n -> n.equalsIgnoreCase("ccsmpcontrol") ? new PluginRef("CCSMPControl", smp, true) : null);
         assertFalse(g.readiness().ready());
         assertTrue(g.readiness().reason().contains("has not registered"));
         assertEquals(ChatStatus.UNKNOWN, g.status(player("Alice")), "fail closed");
@@ -218,7 +224,7 @@ class PlatformTest {
     void aProviderRegisteredByAnotherPluginDoesNotSatisfyCcsmpcontrol() {
         Plugin smp = MockBukkit.createMockPlugin("CCSMPControl");
         Plugin other = MockBukkit.createMockPlugin("SomethingElse");
-        ChatGuard g = guard(Settings.defaults(), new Essentials(n -> null), n -> n.equalsIgnoreCase("ccsmpcontrol") ? new PluginRef("CCSMPControl", smp, true) : null);
+        ChatGuard g = guard(chatOn(), new Essentials(n -> null), n -> n.equalsIgnoreCase("ccsmpcontrol") ? new PluginRef("CCSMPControl", smp, true) : null);
         g.register(other, new ChatRestrictionProvider() {
             public String id() { return "impostor"; }
             public ChatStatus chatStatus(UUID a) { return ChatStatus.ALLOWED; }
@@ -230,7 +236,7 @@ class PlatformTest {
     void mutedStateFromEssentialsOrAnyProviderWins() {
         FakeEssentials fake = new FakeEssentials();
         Essentials e = new Essentials(n -> n.equals("Essentials") ? new PluginRef("Essentials", fake, true) : null);
-        ChatGuard g = guard(Settings.defaults(), e, n -> n.equals("Essentials") ? new PluginRef("Essentials", fake, true) : null);
+        ChatGuard g = guard(chatOn(), e, n -> n.equals("Essentials") ? new PluginRef("Essentials", fake, true) : null);
         Plugin owner = MockBukkit.createMockPlugin("Owner");
         PlayerMock p = player("Alice");
         assertEquals(ChatStatus.ALLOWED, g.status(p));
@@ -258,12 +264,17 @@ class PlatformTest {
 
     @Test
     void invalidProviderIdsAreRejected() {
-        ChatGuard g = guard(Settings.defaults(), new Essentials(n -> null), n -> null);
+        ChatGuard g = guard(chatOn(), new Essentials(n -> null), n -> null);
         Plugin owner = MockBukkit.createMockPlugin("Owner");
         assertThrows(IllegalArgumentException.class, () -> g.register(owner, new ChatRestrictionProvider() {
             public String id() { return "BAD ID!"; }
             public ChatStatus chatStatus(UUID a) { return ChatStatus.ALLOWED; }
         }));
+    }
+
+    @Test
+    void partyChatIsOffByDefault() {
+        assertFalse(guard(Settings.defaults(), new Essentials(n -> null), n -> null).readiness().ready());
     }
 
     @Test

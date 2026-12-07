@@ -22,7 +22,7 @@ party:
   members-can-invite: false     # false = only the leader invites
   invites-per-minute: 10
   chat:
-    enabled: true               # also needs a verified moderation source, see required-moderation-sources
+    enabled: false              # OFF by default. Enable only after CCSMPControl registers its mute provider (docs/INTEGRATION_REQUESTS.md #1)
     max-length: 200
     min-interval-ms: 800
     log-to-console: false       # party chat is NEVER stored; true only echoes it to the console log
