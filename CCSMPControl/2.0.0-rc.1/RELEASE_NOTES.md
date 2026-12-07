@@ -4,6 +4,8 @@ Paper 1.16.5 (build 794), Java 17 bytecode. Replaces `CCSMPControl-0.3.1-permiss
 SHA-256: `d55bbf1bb1c32a900eaac83c9a8cda187450248bfb445587d3dbd0634edc0269` (reproducible: two clean builds, identical hash).
 Source: `Boltyish/CCSMPControl`, branch `claude/nice-brown-la1qji` (docs in `docs/`).
 
+**Live status (2026-12-07 18:46 UTC): installed on the live server by Owner authorization. Startup, storage, LuckPerms 5.5.71, login-plugin binding, migration of the v0.3.1 `records.yml` (57 audit rows, 1 Owner, 1 pending ban request) and the audit chain were verified in the log and console. In-game Owner/staff checks, the dashboard and CCSocial are still unverified (Owner offline, CCSocial not installed). Not announced as fully released.**
+
 **Status: release candidate. Tested only against a mock server (MockBukkit, 129 automated tests, 0 failures, 1 skipped). NOT yet verified on a real Paper 794 server. Do not call it a verified production release until that has been done.**
 
 ## What is new
