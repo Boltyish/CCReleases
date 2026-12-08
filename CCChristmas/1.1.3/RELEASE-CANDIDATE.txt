@@ -1,0 +1,6 @@
+CCChristmas 1.1.3 candidate — Frost Guardian entry hotfix
+
+Paper 1.16.5 build 794, Java 17.0.14.
+180 Maven tests passed. The Paper 794 fixture verified legacy snapshot decoding,
+native item NBT, experience, and rejection of a lossy round trip.
+Main SMP deployment and the affected-player multiplayer rehearsal are pending.
