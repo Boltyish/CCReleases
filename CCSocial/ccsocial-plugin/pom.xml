@@ -7,7 +7,7 @@
   <name>CCSocial</name>
   <description>Clark County SMP | New Horizons - social system plugin</description>
   <dependencies>
-    <dependency><groupId>com.destroystokyo.paper</groupId><artifactId>paper-api</artifactId></dependency>
+    <dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId></dependency>
     <!-- Paper bundles sqlite-jdbc; compile against it, never shade a second copy. -->
     <dependency><groupId>org.xerial</groupId><artifactId>sqlite-jdbc</artifactId><version>3.34.0</version><scope>provided</scope></dependency>
     <dependency><groupId>cc.social</groupId><artifactId>ccsocial-api</artifactId><version>${project.version}</version></dependency>

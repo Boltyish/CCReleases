@@ -7,7 +7,7 @@
   <name>CCSocial API</name>
   <description>Public, versioned CCSocial API (Bukkit ServicesManager). Compile against this jar; the plugin provides it at runtime.</description>
   <dependencies>
-    <dependency><groupId>com.destroystokyo.paper</groupId><artifactId>paper-api</artifactId></dependency>
+    <dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId></dependency>
   </dependencies>
   <build>
     <finalName>CCSocial-API-${project.version}</finalName>

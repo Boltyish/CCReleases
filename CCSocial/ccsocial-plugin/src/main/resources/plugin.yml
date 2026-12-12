@@ -1,7 +1,7 @@
 name: CCSocial
 version: '${project.version}'
 main: cc.social.SocialPlugin
-api-version: '1.16'
+api-version: '1.21.11'
 author: Clark County SMP
 description: Friends, parties, profiles and privacy for Clark County SMP.
 softdepend: [plsjstlogin, PlsJustLogin, OpeNLogin, CCTitles, CCUpdates, CCSMPControl, Essentials, EssentialsX, LuckPerms]
