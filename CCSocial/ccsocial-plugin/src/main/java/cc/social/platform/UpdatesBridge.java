@@ -12,7 +12,7 @@ import org.bukkit.plugin.Plugin;
  * ("release") stays an owner step after live verification; CCSocial never releases its own changelog entry.
  */
 public final class UpdatesBridge {
-    public static final String UPDATE_ID = "ccsocial-1.0.0";
+    public static final String UPDATE_ID = "ccsocial-1-0-0";   // CCUpdates ids allow only [a-z0-9_-]; the dotted id was always rejected
     private final Plugin plugin;
     private final Logger log;
     private volatile boolean registered;

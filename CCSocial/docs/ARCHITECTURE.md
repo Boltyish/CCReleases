@@ -67,4 +67,4 @@ Fail closed. Required sources come from `party.chat.required-moderation-sources`
 
 ## Optional integrations
 
-All reflective, looked up live, never compile-time. CCTitles (read-only API v1: equipped title; public rank only if CCTitles ever adds `publicRankTag(UUID)`), EssentialsX (mute, vanish), CCSMPControl (`/report` is run as the reporting player; it also registers the chat provider), CCUpdates (registers `ccsocial-1.0.0` as "in development"), the login plugin. Their absence is a status line in `/social admin integrations`, never an error.
+All reflective, looked up live, never compile-time. CCTitles (read-only API v1: equipped title; public rank only if CCTitles ever adds `publicRankTag(UUID)`), EssentialsX (mute, vanish), CCSMPControl (`/report` is run as the reporting player; it also registers the chat provider), CCUpdates (registers `ccsocial-1-0-0` as "in development"), the login plugin. Their absence is a status line in `/social admin integrations`, never an error.

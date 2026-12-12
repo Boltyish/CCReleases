@@ -18,7 +18,7 @@ CCSocial does **not** modify any other plugin, repository, live configuration or
 
 ## 3. CCUpdates - changelog entry
 
-CCSocial registers `ccsocial-1.0.0` ("Social System") as **in development** automatically when CCUpdates is present (`integrations.ccupdates.enabled`). Moving it to *released*, and its wording, is a CCUpdates/owner decision at release time; CCSocial writes no CCUpdates configuration.
+CCSocial registers `ccsocial-1-0-0` ("Social System") as **in development** automatically when CCUpdates is present (`integrations.ccupdates.enabled`). Moving it to *released*, and its wording, is a CCUpdates/owner decision at release time; CCSocial writes no CCUpdates configuration.
 
 ## 4. Login plugin (plsjstlogin) - confirm the API shape
 
