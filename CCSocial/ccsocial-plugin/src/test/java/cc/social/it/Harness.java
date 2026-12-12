@@ -1,8 +1,8 @@
 package cc.social.it;
 
-import be.seeseemelk.mockbukkit.MockBukkit;
-import be.seeseemelk.mockbukkit.ServerMock;
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.MockBukkit;
+import org.mockbukkit.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.social.Settings;
 import cc.social.command.AdminCommand;
 import cc.social.command.SocialCommands;
@@ -126,7 +126,7 @@ final class Harness implements AutoCloseable {
             Object list = f.get(server);
             Field on = list.getClass().getDeclaredField("onlinePlayers");
             on.setAccessible(true);
-            ((List<?>) on.get(list)).remove(p);
+            ((java.util.Collection<?>) on.get(list)).remove(p);   // a Set in MockBukkit 4, a List in 1.16
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException(e);
         }
@@ -156,7 +156,7 @@ final class Harness implements AutoCloseable {
     }
 
     /** All chat lines a player received, colour codes stripped. */
-    static List<String> said(be.seeseemelk.mockbukkit.command.MessageTarget p) {
+    static List<String> said(org.mockbukkit.mockbukkit.command.MessageTarget p) {
         List<String> out = new ArrayList<>();
         String m;
         while ((m = p.nextMessage()) != null) {

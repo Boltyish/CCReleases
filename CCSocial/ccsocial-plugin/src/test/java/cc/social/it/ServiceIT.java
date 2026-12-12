@@ -4,7 +4,7 @@ import static cc.social.it.Harness.anySays;
 import static cc.social.it.Harness.said;
 import static org.junit.jupiter.api.Assertions.*;
 
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.social.Settings;
 import cc.social.api.Answer;
 import cc.social.api.ChatStatus;
@@ -471,7 +471,7 @@ class ServiceIT {
     @Test
     void adminOutputContainsNoPlayerNamesOrUuids() {
         befriend(alice, bob);
-        var console = new be.seeseemelk.mockbukkit.command.ConsoleCommandSenderMock();
+        var console = new org.mockbukkit.mockbukkit.command.ConsoleCommandSenderMock();
         h.run(console, "/social admin diagnostics");
         h.run(console, "/social admin integrations");
         h.run(console, "/social admin storage");

@@ -74,7 +74,7 @@ class DesignRulesTest {
         String yml = Files.readString(MAIN.resolve("resources/plugin.yml"));
         assertFalse(yml.contains("default: op"));
         assertFalse(yml.contains("'*'") || yml.contains(".*"));
-        assertTrue(yml.contains("api-version: '1.16'"));
+        assertTrue(yml.contains("api-version: '1.21.11'"));
     }
 
     @Test

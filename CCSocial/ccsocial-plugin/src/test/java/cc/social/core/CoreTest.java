@@ -2,9 +2,9 @@ package cc.social.core;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import be.seeseemelk.mockbukkit.MockBukkit;
-import be.seeseemelk.mockbukkit.ServerMock;
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.MockBukkit;
+import org.mockbukkit.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.social.Settings;
 import cc.social.api.Audience;
 import cc.social.api.Eligibility;
@@ -48,7 +48,8 @@ class CoreTest {
     }
 
     PlayerMock player(String name) {
-        PlayerMock p = new PlayerMock(server, name, Identity.offlineUuid(name));
+        // MockBukkit 4: a PlayerMock not added to the server is offline; these stand for connected players.
+        PlayerMock p = new PlayerMock(server, name, Identity.offlineUuid(name)) { @Override public boolean isOnline() { return true; } };
         return p;
     }
 

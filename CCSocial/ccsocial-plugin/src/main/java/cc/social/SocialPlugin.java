@@ -46,7 +46,8 @@ import org.bukkit.scheduler.BukkitTask;
  * is the reverse and always leaves the database closed cleanly. A storage or login-plugin problem never stops the plugin from
  * enabling: social features pause (DEGRADED) and the admin command reports why.
  */
-public final class SocialPlugin extends JavaPlugin implements Listener {
+// Not final only because MockBukkit 4 (the Paper 1.21.11 test server) loads a plugin through a generated subclass.
+public class SocialPlugin extends JavaPlugin implements Listener {
     private volatile Settings settings = Settings.defaults();
     private Storage storage;
     private SocialService service;

@@ -2,8 +2,8 @@ package cc.social.it;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import be.seeseemelk.mockbukkit.MockBukkit;
-import be.seeseemelk.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.MockBukkit;
+import org.mockbukkit.mockbukkit.ServerMock;
 import cc.social.SocialPlugin;
 import cc.social.api.Social;
 import cc.social.api.SocialApi;

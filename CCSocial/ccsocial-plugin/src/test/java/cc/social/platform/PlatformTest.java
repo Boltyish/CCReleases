@@ -2,9 +2,9 @@ package cc.social.platform;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import be.seeseemelk.mockbukkit.MockBukkit;
-import be.seeseemelk.mockbukkit.ServerMock;
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.MockBukkit;
+import org.mockbukkit.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.social.Settings;
 import cc.social.api.ChatRestrictionProvider;
 import cc.social.api.ChatStatus;
@@ -38,13 +38,26 @@ class PlatformTest {
     }
 
     PlayerMock player(String name) {
-        PlayerMock p = new PlayerMock(server, name, Identity.offlineUuid(name));
+        // MockBukkit 4: a PlayerMock not added to the server is offline; these stand for connected players.
+        PlayerMock p = new PlayerMock(server, name, Identity.offlineUuid(name)) { @Override public boolean isOnline() { return true; } };
         p.setMetadata("vanished", new org.bukkit.metadata.FixedMetadataValue(MockBukkit.createMockPlugin("x" + name), false));
         return p;
     }
 
     LoginPlugin loginPlugin() {
-        return MockBukkit.loadWith(LoginPlugin.class, new PluginDescriptionFile("plsjstlogin", "1.0", "cc.social.platform.LoginPlugin"));
+        // Built directly rather than through MockBukkit.loadWith: MockBukkit 4 loads plugins as a generated subclass in the
+        // unnamed package, and the login adapter (like the real server) looks for the API in the plugin class's own package.
+        try {
+            java.io.File dir = java.nio.file.Files.createTempDirectory("ccsocial-login-fake").toFile();
+            dir.deleteOnExit();
+            @SuppressWarnings("deprecation")
+            LoginPlugin lp = new LoginPlugin(new org.bukkit.plugin.java.JavaPluginLoader(server),
+                    new PluginDescriptionFile("plsjstlogin", "1.0", "cc.social.platform.LoginPlugin"), dir, new java.io.File(dir, "plsjstlogin.jar"));
+            lp.setEnabled(true);
+            return lp;
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     OpenLoginAuth auth(Plugin... plugins) {
@@ -107,7 +120,7 @@ class PlatformTest {
         PlayerMock good = player("Alice");
         LoginPlugin.LOGGED_IN.add("Alice");
         assertEquals(good.getUniqueId(), id.verified(good).orElseThrow());
-        PlayerMock spoof = new PlayerMock(server, "Alice", UUID.randomUUID());
+        PlayerMock spoof = new PlayerMock(server, "Alice", UUID.randomUUID()) { @Override public boolean isOnline() { return true; } };
         assertTrue(id.verified(spoof).isEmpty(), "right name, wrong UUID: refused");
         Identity lenient = new Identity(auth(lp), () -> false);
         assertTrue(lenient.verified(spoof).isPresent(), "only when the operator turns the UUID rule off");

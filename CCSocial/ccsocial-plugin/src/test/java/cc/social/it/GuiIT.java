@@ -4,7 +4,7 @@ import static cc.social.it.Harness.anySays;
 import static cc.social.it.Harness.said;
 import static org.junit.jupiter.api.Assertions.*;
 
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.social.gui.Menu;
 import cc.social.gui.Ui;
 import cc.social.platform.Identity;
@@ -395,7 +395,7 @@ class GuiIT {
                 assertTrue(Ui.plain(meta.getDisplayName()).length() <= 40, "name too long: " + meta.getDisplayName());
                 try {
                     assertFalse(meta.hasCustomModelData(), "no resource pack models");
-                } catch (be.seeseemelk.mockbukkit.UnimplementedOperationException ignored) {
+                } catch (org.mockbukkit.mockbukkit.exception.UnimplementedOperationException ignored) {
                     // not modelled by MockBukkit; Ui never sets custom model data (checked by source scan in DesignRulesTest)
                 }
                 if (meta.hasLore()) {
