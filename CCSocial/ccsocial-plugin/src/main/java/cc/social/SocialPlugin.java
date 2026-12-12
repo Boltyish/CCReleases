@@ -251,7 +251,8 @@ public class SocialPlugin extends JavaPlugin implements Listener {
         if (updates == null || !settings.updatesEnabled || updates.isRegistered() || ++updateAttempts > 10) {
             return;
         }
-        updates.registerInDevelopment(getDescription().getVersion(), List.of(
+        // CCUpdates entries and changelogs keep the version without the "-mc1.21.11" build suffix, so the 1.21.11 build updates the existing entry.
+        updates.registerInDevelopment(getDescription().getVersion().replaceFirst("-mc[0-9.]+$", ""), List.of(
                 "Persistent friends with requests, favorites and privacy controls.",
                 "Session parties with invitations, leader handover and party chat.",
                 "Interactive profiles with gamemode sections and a public API for other plugins."));

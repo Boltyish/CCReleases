@@ -1,5 +1,5 @@
 name: CCSocial
-version: '${project.version}'
+version: '${plugin.version}'
 main: cc.social.SocialPlugin
 api-version: '1.21.11'
 author: Clark County SMP

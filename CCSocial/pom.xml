@@ -14,7 +14,7 @@
   </modules>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <!-- Java 17 bytecode runs on the live Java 21 runtime and on 17. -->
+    <!-- Java 21 bytecode for the Paper 1.21.11 server. -->
     <maven.compiler.release>21</maven.compiler.release>
     <!-- fixed timestamp: the same sources always produce the same jar bytes -->
     <project.build.outputTimestamp>2026-12-07T00:00:00Z</project.build.outputTimestamp>
