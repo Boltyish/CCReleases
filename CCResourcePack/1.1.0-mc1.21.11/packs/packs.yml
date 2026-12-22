@@ -1,0 +1,29 @@
+# Written by packs/build.py together with the pack files. Do not edit.
+base: https://raw.githubusercontent.com/Boltyish/CCReleases/main/CCResourcePack/1.1.0-mc1.21.11/packs
+files:
+  end-look: {file: end-look.zip, sha1: 584fdcdabc00ccc1ec6619891203519d051943ff, gives: [look]}
+  end-look-1_12: {file: end-look-1.12.zip, sha1: 4a76d9cd2a502edf0fe249770b8785962ae597fa, gives: [look]}
+  end-look-1_8: {file: end-look-1.8.zip, sha1: 60a321637a35b7b725d0ceee11d9cd34faf7134f, gives: [look]}
+  endgame-test: {file: endgame-test.zip, sha1: 7ed15bec4a9a0f8287d181dd2d6ec3446aa4546a, gives: [models, sounds]}
+  endgame: {file: endgame.zip, sha1: 37bd37f442542e6f49662170c652d76d5c5a1aef, gives: [models, sounds]}
+  endgame-test-1_12: {file: endgame-test-1.12.zip, sha1: 0b97e76f3fca1606571864fc72b06d0bd0e32749, gives: [look, sounds]}
+  endgame-1_12: {file: endgame-1.12.zip, sha1: 7a24e000198edf7cda3c3477ac3dedccf0027dab, gives: [look, sounds]}
+  endgame-test-1_8: {file: endgame-test-1.8.zip, sha1: 43c239792482fd9e533813ac2296866a2ac6aedf, gives: [look, sounds]}
+  endgame-1_8: {file: endgame-1.8.zip, sha1: 49a352769a5fef1b0203eaeb65f8c56468044253, gives: [look, sounds]}
+  boss-music: {file: 'https://cdn.modrinth.com/data/ZltblCOt/versions/uTOUpxTI/true-ending-dragon-music-v1.zip', sha1: 93aaaacdde99601ad519e1970255e52be8a09b0e, gives: [music], extra: true}
+# from/to = protocol numbers: 774 = 1.21.11, 776 = 26.2, 315-340 = 1.11 to 1.12.2, 47 = 1.8.x. Other versions keep the vanilla look.
+packs:
+  endgame-test:
+    - {from: 774, to: 9999, files: [boss-music, end-look, endgame-test]}
+    - {from: 315, to: 340, files: [endgame-test-1_12]}
+    - {from: 47, to: 47, files: [endgame-test-1_8]}
+  endgame:
+    - {from: 774, to: 9999, files: [boss-music, end-look, endgame]}
+    - {from: 315, to: 340, files: [endgame-1_12]}
+    - {from: 47, to: 47, files: [endgame-1_8]}
+  end-look:
+    - {from: 774, to: 9999, files: [end-look]}
+    - {from: 315, to: 340, files: [end-look-1_12]}
+    - {from: 47, to: 47, files: [end-look-1_8]}
+  boss-music:
+    - {from: 774, to: 9999, files: [boss-music]}
