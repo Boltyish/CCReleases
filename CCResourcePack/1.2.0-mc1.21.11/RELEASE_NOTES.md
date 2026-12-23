@@ -11,11 +11,11 @@ The server's resource pack: a new look for the Ender Dragon, End Crystals, End i
 - Failed downloads are repeated three times (5, 20, 60 seconds). Then a certain Java client is asked to join again; an unknown client may play. If the download address itself is down, nobody has to wait.
 - The log shows every step: asked, said yes, loaded, or why not.
 
-**Fallbacks**: Minecraft 1.8 closes itself on any server pack when its folder `server-resource-packs` is missing, so 1.8 players only get it after `/pack on`. Older browser clients are offered it but may play without. A client that never answers is let in after 45 seconds.
+**Fallbacks**: Minecraft 1.8 closes itself on any server pack when its folder `server-resource-packs` is missing, so 1.8 players only get it after `/pack on`. If the game closes then, it is off again at the next login. Older browser clients are offered it but may play without. A client that never answers is let in after 45 seconds.
 **Console**: `pack` (who has it, how each client identifies itself), `pack allow <player>` (may play without), `pack require <player>` (takes that back and starts over).
 
 **Update**: replace the jar and restart. Nothing to configure. The pack files are the ones of 1.1.0.
 **Rollback**: put 1.1.0 back and restart.
-**Tested** on an isolated server: real clients 1.21.11, 26.2 and 1.12.2; bots for refusal, silence, lost connections, failed downloads and changing worlds. **Not tested**: older Eaglercraft clients, Bedrock.
+**Tested** on an isolated server: real clients 1.21.11, 26.2, 1.12.2 and 1.8.8; bots for refusal, silence, lost connections, failed downloads and changing worlds. **Not tested**: older Eaglercraft clients, Bedrock.
 
 **Credits**: "Fancy End" by Napino (CC BY-NC-ND 4.0, unchanged, not for sale), "Glowing Ender Dragon" by Eianex (MIT), "True Ending: Ender Dragon Music" by limesplatus (loaded from its official page, not contained here). Details: `CREDITS.txt` inside each pack. End Stone and terrain are untouched.
