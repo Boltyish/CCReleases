@@ -1,5 +1,7 @@
 # CCAuthBridge 1.0.0-rc.2 (Bedrock crossplay and automatic sign-in)
 
+**Replaced by 1.0.0-rc.3, where everybody logs in with a password. Do not install this one.**
+
 Release candidate. Tested on an isolated copy of the server, **not yet with a real Xbox account or a real phone, Windows or console client**.
 
 - **Bedrock players** join with their Xbox account and are signed in automatically. No `/register`, no `/login`.
